@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery List App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        h1 {
+            color: green;
+        }
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        li {
+            margin: 5px 0;
+        }
+        input, button {
+            padding: 5px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Grocery List</h1>
+
+    <input type="text" id="itemInput" placeholder="Enter an item">
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="removeItem()">Remove Item</button>
+
+    <ul id="groceryList"></ul>
+
+    <script>
+        const list = document.getElementById('groceryList');
+        const items = [];
+
+        function addItem() {
+            const input = document.getElementById('itemInput');
+            const value = input.value.trim();
+            if (value) {
+                items.push(value);
+                updateList();
+                input.value = '';
+            } else {
+                alert("Please enter an item.");
+            }
+        }
+
+        function removeItem() {
+            const input = document.getElementById('itemInput');
+            const value = input.value.trim();
+            const index = items.indexOf(value);
+            if (index > -1) {
+                items.splice(index, 1);
+                updateList();
+                input.value = '';
+            } else {
+                alert("Item not found in the list.");
+            }
+        }
+
+        function updateList() {
+            list.innerHTML = '';
+            items.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+        }
+    </script>
+
+</body>
+</html>
